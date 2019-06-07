@@ -53,7 +53,7 @@ using Proximax.Sirius.Sdk.Client;
 
 2. Next, create an instance of SiriusClient, with the host URL for the ProximaX Sirius platform networks. 
 
-   See the list of public networks [here](References.md)
+   See the list of public networks [here](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/References)
 
 ```C#
 var siriusClient = new SiriusClient("https://bctestnet1.xpxsirius.io");
