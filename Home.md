@@ -1,30 +1,31 @@
-Official ProximaX Sirius Blockchain SDK Library in .Net Core 2.1+.
+# Official ProximaX Sirius Blockchain SDK
 
-The ProximaX Sirius Catapult Chain .Net Core SDK is a. Net library for interacting with the Sirius Blockchain. It provides a complete library set coverage and supports synchronous and asynchronous requests.
+The ProximaX.Sirius.SDK is the .Net library for interacting with the ProximaX Sirius Blockchain Platform.
 
-Current version of the library is <b>0.1.0</b>
+It is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
 
-## Use the library ##
+The ProximaX.Sirius.SDK can be used in both .Net Core 2.0 and the legacy .Net Framework 4.6.1 and above applications.
 
-This library requires the use of .Net Core 2.1 and above. It is published to [Nuget Gallery](https://www.nuget.org/). 
+## Features
 
-Documentation is available here
+- Account
+- Mosaic
+- Namespace
+- Transaction
 
-* [[SDK reference section|SDK reference]] provides walk-through of the SDK use
-* Check [integration tests] for working examples of how to use the library
+## Getting Started
 
-To include the library and its dependencies, add the following to your build script:
+Start to write your application [here](Getting-Started.md)
 
-### Nuget ###
+## SDK References
 
+The reference SDK here
 
-## Contribution ##
+## Contribution
 
-We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/issues/new) or PR and we'll review your contribution. 
+We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/issues/new) or PR and we'll review your contribution.
 
-See [[Development]] page for details on how to build the library and verify that your changes meet requirements.
-
-## License ##
+## License
 
 Project is licensed under Apache License Version 2.0. See [LICENSE](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/blob/master/LICENSE) file for details.
 

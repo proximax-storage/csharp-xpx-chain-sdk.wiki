@@ -1,0 +1,112 @@
+# Getting Started with ProximaX.Sirius.SDK
+
+This is a quick start sample for new and existing .Net developers with minimal dependencies.
+
+The ProximaX.Sirius.SDK is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
+
+## 1. Install .Net
+
+The ProximaX.Sirius.SDK works with .Net Core 2.0 or .Net Framework 4.6.1 and above. You will need the .Net SDK installed in your development environment.
+
+Download the .Net SDK [here](https://dotnet.microsoft.com/download)
+
+Note: It is recommended to use .Net Core 2.0 and above to develop your application either in Mac, Windows or Linux environment.
+
+## 2. Create your application
+
+Create your application using either the .Net CLI or the [Visual Studio tools](https://visualstudio.microsoft.com/)
+
+```cli
+dotnet new console -o ProximaXSiriusExamples
+
+cd ProximaXSiriusExamples
+```
+
+## 3. Add package reference and restore the project packages
+
+In .Net Core
+
+```cli
+dotnet add package ProximaX.Sirius.SDK
+
+dotnet restore
+```
+
+If you are using legacy .Net Framework 4.6.1 and above
+
+```nuget
+Install-Package ProximaX.Sirius.SDK
+```
+
+## 4. How to use ProximaX.Sirius.SDK in your application?
+
+Visual Studio Code and Visual Studio are very good IDE editors for .Net development.
+
+Open the Program.cs file in your favourite editor.
+
+1. First, you need to add the required namespaces ProximaX.Sirius.SDK for your application.
+
+```C#
+using Proximax.Sirius.Sdk;
+using Proximax.Sirius.Sdk.Client;
+```
+
+2. Next, create an instance of SiriusClient, with the host URL for the ProximaX Sirius platform networks. 
+
+   See the list of public networks [here](References.md)
+
+```C#
+var siriusClient = new SiriusClient("https://bctestnet1.xpxsirius.io");
+```
+
+3. Use the SiriusClient instance to verify the live network and get the current network type information.
+
+```C#
+var networkType = await siriusClient.NetworkHttp.GetNetworkType();
+
+Console.WriteLine($"Current Network Type {networkType}");
+```
+
+4. Full sample code for Program.cs below
+
+```C#
+using System;
+using System.Reactive.Linq;
+using System.Threading.Tasks;
+using Proximax.Sirius.Sdk.Client;
+
+namespace Proximax.Sirius.Sdk.NetCore.Examples
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            GetNetworkTypeInfo().Wait();
+        }
+
+        private static async Task GetNetworkTypeInfo()
+        {
+            var siriusClient = new SiriusClient("https://bctestnet1.xpxsirius.io");
+
+            var networkType = await siriusClient.NetworkHttp.GetNetworkType();
+
+            Console.WriteLine($"Current Network Type {networkType}");
+        }
+    }
+}
+
+```
+
+## Guides
+
+- [Creating and opening an account](Account.md)
+
+- [Getting an account information](Account.md)
+
+- [Getting an account metadata information](Account.md)
+
+- [Getting an account properties information](Account.md)
+
+- [Reading an account transactions](Account.md)
+
+- [Linking a namespace to account address](Account.md)
