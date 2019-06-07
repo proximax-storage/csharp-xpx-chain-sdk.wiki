@@ -15,7 +15,7 @@ The ProximaX.Sirius.SDK can be used in both .Net Core 2.0 and the legacy .Net Fr
 
 ## Getting Started
 
-Start to write your application [here](Getting-Started.md)
+Start to write your application [here](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Getting-Started)
 
 ## SDK References
 
