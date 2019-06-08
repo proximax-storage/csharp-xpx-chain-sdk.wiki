@@ -81,7 +81,7 @@ Your account may configure a set of smart rules to block announcing or receiving
 
 Learn to add or remove account filter [here](Transaction-AccountFilter.md)
 
-Address filter
+**Address filter**
 
 An account can decide to receive transactions only from an allowed list of addresses. Similarly, an account can specify a list of addresses that don’t want to receive transactions from.
 
@@ -103,7 +103,7 @@ foreach (var ba in blockedAddressFilter.Values)
 }
 ```
 
-Mosaic filter
+**Mosaic filter**
 
 An account can configure a filter to permit incoming transactions only if all the mosaics attached are allowed. On the other hand, the account can refuse to accept transactions containing a mosaic listed as blocked
 
