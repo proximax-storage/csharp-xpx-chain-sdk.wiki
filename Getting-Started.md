@@ -67,7 +67,21 @@ var networkType = await siriusClient.NetworkHttp.GetNetworkType();
 Console.WriteLine($"Current Network Type {networkType}");
 ```
 
-4. Full sample code for Program.cs below
+4. The Proximax.Sirius.SDK library leverage the [Reactive Extensions(Rx)](https://github.com/dotnet/reactive) library for composing asynchronous and event-based programs using observable sequences and LINQ-style query operators. You can get the network type information by subscribe to the event stream.
+
+```C#
+siriusClient.NetworkHttp.GetNetworkType().Subscribe(
+    // getting response info
+    networkInfo =>
+        Console.WriteLine($"Current Network Type {networkType}"),
+    // if any error occurred
+    error =>
+        Console.WriteLine($"Unexpected error occurred {error}")
+)
+```
+
+
+5. Full sample code for Program.cs below
 
 ```C#
 using System;
@@ -105,7 +119,7 @@ namespace Proximax.Sirius.Sdk.NetCore.Examples
 
 - [Getting an account metadata information](Account.md)
 
-- [Getting an account properties information](Account.md)
+- [Getting an account filter information](Account.md)
 
 - [Reading an account transactions](Account.md)
 
