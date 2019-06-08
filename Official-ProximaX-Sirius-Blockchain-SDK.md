@@ -1,5 +1,3 @@
-# Official ProximaX Sirius Blockchain SDK
-
 The ProximaX.Sirius.SDK is the .Net library for interacting with the ProximaX Sirius Blockchain Platform.
 
 It is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
