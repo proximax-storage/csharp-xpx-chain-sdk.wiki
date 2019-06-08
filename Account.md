@@ -113,11 +113,11 @@ Getting the account filter information from transaction contains allowed mosaic
 var accountFilter = await client.AccountHttp.GetAccountProperty(account.Address);
 
 // Verify the list of mosaic allowed to receive from the transaction
-var allowMosaicFilter =
+var allowedMosaicFilter =
     accountFilter.AccountProperties.Properties.Single(ap =>
         ap.PropertyType == PropertyType.ALLOW_MOSAIC);
 
-foreach (var am in allowMosaicFilter.Values)
+foreach (var am in allowedMosaicFilter.Values)
 {
     // The mosaic id is an array of uint
     var arrayIds = JsonConvert.DeserializeObject<List<uint>>(am.ToString());
