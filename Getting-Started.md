@@ -109,7 +109,7 @@ namespace Proximax.Sirius.Sdk.NetCore.Examples
 
 ```
 
-## Guides
+## Next Steps
 
 - [Creating and opening an account](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
