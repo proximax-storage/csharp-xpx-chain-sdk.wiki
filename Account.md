@@ -153,7 +153,7 @@ const int pageSize = 100;
 // create query string
 var queryParams = new QueryParams(pageSize, "");
 
-var transactions = await _client.AccountHttp.Transactions(account.PublicAccount, queryParams);
+var transactions = await client.AccountHttp.Transactions(account.PublicAccount, queryParams);
 
 foreach (var tx in transactions)
 {
@@ -165,7 +165,7 @@ foreach (var tx in transactions)
 // previous request
 queryParams = new QueryParams(pageSize, transactions.Last().TransactionInfo.Id);
 
-transactions = await _client.AccountHttp.Transactions(account.PublicAccount, queryParams);
+transactions = await client.AccountHttp.Transactions(account.PublicAccount, queryParams);
 
 foreach (var tx in transactions)
 {
