@@ -120,7 +120,6 @@ var allowMosaicFilter =
 foreach (var am in allowMosaicFilter.Values)
 {
     // The mosaic id is an array of uint
-    // Need to convert to the List<uint>
     var arrayIds = JsonConvert.DeserializeObject<List<uint>>(am.ToString());
 
     // Create new mosaic id
