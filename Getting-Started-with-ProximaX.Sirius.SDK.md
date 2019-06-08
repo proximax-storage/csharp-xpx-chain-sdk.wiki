@@ -1,5 +1,3 @@
-# Getting Started with ProximaX.Sirius.SDK
-
 This is a quick start sample for new and existing .Net developers with minimal dependencies.
 
 The ProximaX.Sirius.SDK is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
