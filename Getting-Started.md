@@ -113,14 +113,14 @@ namespace Proximax.Sirius.Sdk.NetCore.Examples
 
 ## Guides
 
-- [Creating and opening an account](Account.md)
+- [Creating and opening an account](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
-- [Getting an account information](Account.md)
+- [Getting an account information](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
-- [Getting an account metadata information](Account.md)
+- [Getting an account metadata information](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
-- [Getting an account filter information](Account.md)
+- [Getting an account filter information](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
-- [Reading an account transactions](Account.md)
+- [Reading an account transactions](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
-- [Linking a namespace to account address](Account.md)
+- [Linking a namespace to account address](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
