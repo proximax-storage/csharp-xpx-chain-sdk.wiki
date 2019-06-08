@@ -1,5 +1,3 @@
-# Account
-
 An account is a key pair (private and public key) associated with a mutable state stored on the blockchain
 
 A private key is a key to an account. Anyone having the private key to an account can initiate any account related action.
