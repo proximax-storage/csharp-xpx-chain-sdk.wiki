@@ -24,7 +24,7 @@ var account = Account.GenerateNewAccount(NetworkType.MIJIN_TEST);
 Console.WriteLine($"{nameof(Account)} : {account}");
 ```
 
-You may need to take note of your account address, public key and private key for retrieving your account information later.
+You may need to take note of your account address, the public key and private key for retrieving your account information later.
 
 ### Getting the account information
 
@@ -63,7 +63,7 @@ foreach (var asset in accountInfo.Mosaics)
 
 ### Getting the account metadata information
 
-An account can be used to represent the digital identity data. It contains additional metadata information (key value storage) such as a link to the citizen's identity document record managed by the local government or simply the employee identification number.
+An account can be used to represent the digital identity data. It contains additional metadata information (key-value storage) such as a link to the citizen's identity document record managed by the local government or simply the employee identification number.
 
 ProximaX.Sirius.SDK allows you to [link the metadata information](Transaction-Metadata.md) to your account and retrieve the metadata information back easily.
 
@@ -86,7 +86,7 @@ Address filter
 
 An account can decide to receive transactions only from an allowed list of addresses. Similarly, an account can specify a list of addresses that don’t want to receive transactions from.
 
-Getting the account filter information from transaction that have the block address
+Getting the account filter information from the transaction that has the block address
 
 ```C#
 var accountFilter = await client.AccountHttp.GetAccountProperty(account.Address);
@@ -113,7 +113,7 @@ Getting the account filter information from transaction contains allowed mosaic
 ```C#
 var accountFilter = await client.AccountHttp.GetAccountProperty(account.Address);
 
-// Verify the list of mosaic allowed to receive from transaction
+// Verify the list of mosaic allowed to receive from the transaction
 var allowMosaicFilter =
     accountFilter.AccountProperties.Properties.Single(ap =>
         ap.PropertyType == PropertyType.ALLOW_MOSAIC);
