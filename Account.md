@@ -56,8 +56,7 @@ Verify the number of asset units ( [mosaics](Mosaic.md) ) in your account. At th
 ```C#
 foreach (var asset in accountInfo.Mosaics)
 {
-    Console.WriteLine($"My asset : {asset.Id},
-                        No units: {asset.Amount}");
+    Console.WriteLine($"My asset : {asset.Id},No units: {asset.Amount}");
 }
 ```
 
