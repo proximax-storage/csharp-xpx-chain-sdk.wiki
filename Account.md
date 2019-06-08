@@ -1,5 +1,3 @@
-# Account
-
 An account is a key pair (private and public key) associated with a mutable state stored on the blockchain
 
 A private key is a key to an account. Anyone having the private key to an account can initiate any account related action.
@@ -26,7 +24,7 @@ var account = Account.GenerateNewAccount(NetworkType.MIJIN_TEST);
 Console.WriteLine($"{nameof(Account)} : {account}");
 ```
 
-You may need to take note of your account address, public key and private key for retrieving your account information later.
+You may need to take note of your account address, the public key and private key for retrieving your account information later.
 
 ### Getting the account information
 
@@ -58,14 +56,13 @@ Verify the number of asset units ( [mosaics](Mosaic.md) ) in your account. At th
 ```C#
 foreach (var asset in accountInfo.Mosaics)
 {
-    Console.WriteLine($"My asset : {asset.Id},
-                        No units: {asset.Amount}");
+    Console.WriteLine($"My asset : {asset.Id},No units: {asset.Amount}");
 }
 ```
 
 ### Getting the account metadata information
 
-An account can be used to represent the digital identity data. It contains additional metadata information (key value storage) such as a link to the citizen's identity document record managed by the local government or simply the employee identification number.
+An account can be used to represent the digital identity data. It contains additional metadata information (key-value storage) such as a link to the citizen's identity document record managed by the local government or simply the employee identification number.
 
 ProximaX.Sirius.SDK allows you to [link the metadata information](Transaction-Metadata.md) to your account and retrieve the metadata information back easily.
 
@@ -84,11 +81,11 @@ Your account may configure a set of smart rules to block announcing or receiving
 
 Learn to add or remove account filter [here](Transaction-AccountFilter.md)
 
-Address filter
+**Address filter**
 
 An account can decide to receive transactions only from an allowed list of addresses. Similarly, an account can specify a list of addresses that don’t want to receive transactions from.
 
-Getting the account filter information from transaction that have the block address
+Getting the account filter information from the transaction that has the block address
 
 ```C#
 var accountFilter = await client.AccountHttp.GetAccountProperty(account.Address);
@@ -106,7 +103,7 @@ foreach (var ba in blockedAddressFilter.Values)
 }
 ```
 
-Mosaic filter
+**Mosaic filter**
 
 An account can configure a filter to permit incoming transactions only if all the mosaics attached are allowed. On the other hand, the account can refuse to accept transactions containing a mosaic listed as blocked
 
@@ -115,15 +112,14 @@ Getting the account filter information from transaction contains allowed mosaic
 ```C#
 var accountFilter = await client.AccountHttp.GetAccountProperty(account.Address);
 
-// Verify the list of mosaic allowed to receive from transaction
-var allowMosaicFilter =
+// Verify the list of mosaic allowed to receive from the transaction
+var allowedMosaicFilter =
     accountFilter.AccountProperties.Properties.Single(ap =>
         ap.PropertyType == PropertyType.ALLOW_MOSAIC);
 
-foreach (var am in allowMosaicFilter.Values)
+foreach (var am in allowedMosaicFilter.Values)
 {
     // The mosaic id is an array of uint
-    // Need to convert to the List<uint>
     var arrayIds = JsonConvert.DeserializeObject<List<uint>>(am.ToString());
 
     // Create new mosaic id
