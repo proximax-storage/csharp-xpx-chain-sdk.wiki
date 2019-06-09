@@ -175,8 +175,59 @@ foreach (var tx in transactions)
 
 ### Linking a namespace to an address
 
-An account can link a registered name (namespace or subnamespace) with an account.
+An account can link a registered name (namespace or subnamespace) with an account address. Once the link established, you can make send the transaction to the namespace or subnamespace instead of the account address.
+
 
 ```C#
+// This is a registered namespace
+var namespaceId = new NamespaceId("proximax.io");
+
+// The account with network currency
+var account = Account.CreateFromPrivateKey("85CFAB0E6079DAA58D7FF0990ACA64E571EC58527A16DB9391C87C436261190C", NetworkType.MIJIN_TEST);
+
+// Creates the alias transaction to link the namespace
+// to the account address
+var namespaceAddressLinkTransaction = AliasTransaction.CreateForAddress(
+    account.Address,
+    namespaceId,
+    AliasActionType.LINK,
+    Deadline.Create(),
+    NetworkType.MIJIN_TEST
+);
+
+// Signs the transaction
+var signedTransaction = account.Sign(namespaceAddressLinkTransaction);
+
+// Announce the transaction to the network
+await client.TransactionHttp.Announce(signedTransaction);
+
+// Verifies the namespace linked to the address
+var namespaceInfo = await client.NamespaceHttp.GetNamespace(namespaceId);
+
+Console.WriteLine($"Namespace links info {namespaceInfo.Alias}");
+
+// Send some money to the namespace instead of account address
+var seedAccount = Account.CreateFromPrivateKey("85CFAB0E6079DAA58D7FF0990ACA64E571EC58527A16DB9391C87C436261190C", NetworkType.MIJIN_TEST);
+
+var transferTransaction = TransferTransaction.Create(
+    Deadline.Create(),
+    namespaceInfo.Id,
+    new List<Mosaic>()
+    {
+        NetworkCurrencyMosaic.CreateRelative(10)
+    },
+    PlainMessage.Create("Send to 10 xpx to namespace"),
+    client.NetworkHttp.GetNetworkType().Wait());
+
+// Signs the transaction
+signedTransaction = seedAccount.Sign(transferTransaction);
+
+// Announce the transaction to the network
+await client.TransactionHttp.Announce(signedTransaction);
+
+// Verifies the amount sent to the address linked to the namespace
+var accountInfo = await client.AccountHttp.GetAccountInfo(account.Address);
+
+Console.WriteLine($"Check account amount info {accountInfo.Mosaics}");
 
 ```
