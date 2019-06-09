@@ -7,9 +7,9 @@ The ProximaX.Sirius.SDK can be used in both .Net Core 2.0 and the legacy .Net Fr
 ## Features
 
 - [Account](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
-- Mosaic
-- Namespace
-- Transaction
+- [Mosaic](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Mosaic)
+- [Namespace](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Namespace)
+- [Transaction](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Transaction)
 
 ## Getting Started
 
