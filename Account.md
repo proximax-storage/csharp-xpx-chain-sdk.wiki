@@ -26,7 +26,7 @@ Console.WriteLine($"{nameof(Account)} : {account}");
 
 You may need to take note of your account address, the public key and private key for retrieving your account information later.
 
-### Getting the account information
+## Getting the account information
 
 Your newly created account may not available on the blockchain network yet. You may need to announce your account to the network either making a new transaction from your account or receive the transaction from another account.
 
@@ -60,7 +60,7 @@ foreach (var asset in accountInfo.Mosaics)
 }
 ```
 
-### Getting the account metadata information
+## Getting the account metadata information
 
 An account can be used to represent the digital identity data. It contains additional metadata information (key-value storage) such as a link to the citizen's identity document record managed by the local government or simply the employee identification number.
 
@@ -75,13 +75,13 @@ foreach (var kv in accountMetadata.Fields)
 }
 ```
 
-### Getting the account filter information
+## Getting the account filter information
 
 Your account may configure a set of smart rules to block announcing or receiving transactions given a series of constraints.
 
 Learn to add or remove account filter [here](Transaction-AccountFilter.md)
 
-**Address filter**
+### Address filter
 
 An account can decide to receive transactions only from an allowed list of addresses. Similarly, an account can specify a list of addresses that don’t want to receive transactions from.
 
@@ -103,7 +103,7 @@ foreach (var ba in blockedAddressFilter.Values)
 }
 ```
 
-**Mosaic filter**
+### Mosaic filter
 
 An account can configure a filter to permit incoming transactions only if all the mosaics attached are allowed. On the other hand, the account can refuse to accept transactions containing a mosaic listed as blocked
 
@@ -130,7 +130,7 @@ foreach (var am in allowedMosaicFilter.Values)
 }
 ```
 
-### Reading an account transactions
+## Reading an account transactions
 
 Get the list of confirmed transactions where an account is involved.
 
@@ -144,7 +144,6 @@ foreach (var tx in transactions)
 ```
 
 By default, the Proximax.Sirius.SDK provides up to 10 transactions. However, you can increase the page size up to 100 transactions.
-
 
 ```C#
 // set page size up to 50 transactions
@@ -173,7 +172,7 @@ foreach (var tx in transactions)
 }
 ```
 
-### Linking a namespace to an address
+## Linking a namespace to an address
 
 An account can link a registered name (namespace or subnamespace) with an account address. Once the link established, you can make send the transaction to the namespace or subnamespace instead of the account address.
 
