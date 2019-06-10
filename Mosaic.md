@@ -67,7 +67,7 @@ var aggregateTransaction = AggregateTransaction.CreateComplete(
 var signedTransaction = account.Sign(aggregateTransaction);
 
 // Announces the transaction to create mosaic
-await _fixture.TransactionHttp.Announce(signedTransaction);
+await client.TransactionHttp.Announce(signedTransaction);
 
 // Get the mosaic info
 var mosaicInfo = await client.MosaicHttp.GetMosaic(mosaicId);
@@ -98,7 +98,7 @@ var mosaicSupplyChangeTransaction = MosaicSupplyChangeTransaction.Create(
 var signedTransaction = account.Sign(aggregateTransaction);
 
 // Announces the transaction to create mosaic
-await _fixture.TransactionHttp.Announce(signedTransaction);
+await client.TransactionHttp.Announce(signedTransaction);
 
 // Get the mosaic info
 var mosaicInfo = await client.MosaicHttp.GetMosaic(mosaicId);
@@ -111,3 +111,66 @@ MosaicSupplyType.DECREASE
 
 ## Linking a namespace to a mosaic
 
+An account can link a registered name (namespace or subnamespace) with a mosaic
+
+```C#
+var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+
+var networkType = client.NetworkHttp.GetNetworkType().Wait();
+
+// The registered account
+var account = Account.CreateFromPrivateKey("85CFAB0E6079DAA58D7FF0990ACA64E571EC58527A16DB9391C87C436261190C", networkType);
+
+// The registered namespace
+var namespaceId = new NamespaceId("proximax.xpx");
+
+// The registered mosaic
+var mosaicId = new MosaicId(8414911888806253036);
+
+// Creates the alias transaction
+var mosaicAliasTransaction = AliasTransaction.CreateForMosaic(
+    mosaicId,
+    namespaceId,
+    AliasActionType.LINK,
+    Deadline.Create(),
+    networkType
+);
+
+// Signs the transaction
+var aliasSignedTransaction = account.Sign(mosaicAliasTransaction);
+
+// Announces to the network
+await client.TransactionHttp.Announce(aliasSignedTransaction);
+```
+Once the namespace linked to the mosaic transaction confirmed. You may send mosaic to another account using the namespace info instead of defining the complete mosaicId.
+
+```C#
+// Generates new account
+var newAccount = Account.GenerateNewAccount(networkType);
+
+// Creates transfer transaction, send 10 mosaic units using
+// the alias namespace proximax.xpx instead of mosaic id 8414911888806253036
+// to the new account address
+var transferTransaction = TransferTransaction.Create(
+    Deadline.Create(),
+    newAccount.Address,
+    new List<Mosaic>()
+    {
+        new Mosaic(new NamespaceId("proximax.xpx"), 10)
+    },
+    PlainMessage.Create("Send some mosaic to new address"),
+    networkType
+);
+
+// Signs the transaction using the registered account
+// that owned the registered namespace and mosaic
+var signedTransaction = account.Sign(transferTransaction);
+
+// Announces to the network
+await client.TransactionHttp.Announce(signedTransaction);
+
+// Verifies whether the new account had 10 mosaic units
+var newAccountInfo = await client.AccountHttp.GetAccountInfo(newAccount.Address);
+
+Console.WriteLine($"{nameof(newAccountInfo)} : {newAccountInfo}");
+```
