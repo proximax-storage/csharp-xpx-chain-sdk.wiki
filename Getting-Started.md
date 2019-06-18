@@ -1,10 +1,10 @@
 This is a quick start sample for new and existing .Net developers with minimal dependencies.
 
-The ProximaX.Sirius.SDK is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
+The ProximaX.Sirius.Chain.SDK is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
 
 ## 1. Install .Net
 
-The ProximaX.Sirius.SDK works with .Net Core 2.0 or .Net Framework 4.6.1 and above. You will need the .Net SDK installed in your development environment.
+The ProximaX.Sirius.Chain.SDK works with .Net Core 2.0 or .Net Framework 4.6.1 and above. You will need the .Net SDK installed in your development environment.
 
 Download the .Net SDK [here](https://dotnet.microsoft.com/download)
 
@@ -25,7 +25,7 @@ cd ProximaXSiriusExamples
 In .Net Core
 
 ```cli
-dotnet add package ProximaX.Sirius.SDK
+dotnet add package csharp-xpx-chain-sdk
 
 dotnet restore
 ```
@@ -33,20 +33,20 @@ dotnet restore
 If you are using legacy .Net Framework 4.6.1 and above
 
 ```nuget
-Install-Package ProximaX.Sirius.SDK
+Install-Package csharp-xpx-chain-sdk
 ```
 
-## 4. How to use ProximaX.Sirius.SDK in your application?
+## 4. How to use ProximaX.Sirius.Chain.SDK in your application?
 
 Visual Studio Code and Visual Studio are very good IDE editors for .Net development.
 
 Open the Program.cs file in your favourite editor.
 
-1. First, you need to add the required namespaces ProximaX.Sirius.SDK for your application.
+1. First, you need to add the required namespaces ProximaX.Sirius.Chain.SDK for your application.
 
 ```C#
-using Proximax.Sirius.Sdk;
-using Proximax.Sirius.Sdk.Client;
+using Proximax.Sirius.Chain.Sdk;
+using Proximax.Sirius.Chain.Sdk.Client;
 ```
 
 2. Next, create an instance of SiriusClient, with the host URL for the ProximaX Sirius platform networks. 
@@ -85,7 +85,7 @@ siriusClient.NetworkHttp.GetNetworkType().Subscribe(
 using System;
 using System.Reactive.Linq;
 using System.Threading.Tasks;
-using Proximax.Sirius.Sdk.Client;
+using Proximax.Sirius.Chain.Sdk.Client;
 
 namespace Proximax.Sirius.Sdk.NetCore.Examples
 {
