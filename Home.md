@@ -1,8 +1,8 @@
-The ProximaX.Sirius.SDK is the .Net library for interacting with the ProximaX Sirius Blockchain Platform.
+The ProximaX.Sirius.Chain.SDK is the .Net library for interacting with the ProximaX Sirius Blockchain Platform.
 
-The ProximaX.Sirius.SDK is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
+The ProximaX.Sirius.Chain.SDK is developed target .Net Standard 2.0, hence it is compatible with most operating systems (Windows, MacOS, Linux, and Android).
 
-The ProximaX.Sirius.SDK can be used in both .Net Core 2.0 and the legacy .Net Framework 4.6.1 and above applications.
+The ProximaX.Sirius.Chain.SDK can be used in both .Net Core 2.0 and the legacy .Net Framework 4.6.1 and above applications.
 
 ## Features
 
