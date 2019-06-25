@@ -19,7 +19,7 @@ Console.WriteLine($"{nameof(Account)} : {account}");
 ### Create a new account if you already have a private key
 
 ```C#
-var account = Account.GenerateNewAccount(NetworkType.MIJIN_TEST);
+var account = Account. CreateFromPrivateKey("85CFAB0E6079DAA58D7FF0990ACA64E571EC58527A16DB9391C87C436261190C ",NetworkType.MIJIN_TEST);
 
 Console.WriteLine($"{nameof(Account)} : {account}");
 ```
