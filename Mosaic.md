@@ -17,7 +17,7 @@ var mosaicInfo = await client.MosaicHttp.GetMosaic(mosaicId);
 
 Console.WriteLine($"Mosaic info {mosaicInfo}");
 ```
-## Get Mosaic names
+## Get mosaic names
 ```C#
 var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
 
