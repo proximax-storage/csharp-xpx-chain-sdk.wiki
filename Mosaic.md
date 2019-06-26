@@ -17,6 +17,20 @@ var mosaicInfo = await client.MosaicHttp.GetMosaic(mosaicId);
 
 Console.WriteLine($"Mosaic info {mosaicInfo}");
 ```
+## Get Mosaic names
+```C#
+var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+
+var list = new List<string>
+{ "0DC67FBE1CAD29E3" };
+
+// Get the mosaic info
+var mosaicNames = await client.MosaicHttp.GetMosaicNames(list);
+
+foreach(var name in mosaicNames) {
+   Console.WriteLine($"Mosaic name {name}");
+}
+
 
 ## Creating a mosaic
 
