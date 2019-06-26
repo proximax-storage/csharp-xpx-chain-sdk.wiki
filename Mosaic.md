@@ -30,7 +30,7 @@ var mosaicNames = await client.MosaicHttp.GetMosaicNames(list);
 foreach(var name in mosaicNames) {
    Console.WriteLine($"Mosaic name {name}");
 }
-
+```
 
 ## Creating a mosaic
 
