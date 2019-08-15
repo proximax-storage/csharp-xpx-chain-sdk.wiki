@@ -193,9 +193,11 @@ var namespaceAddressLinkTransaction = AliasTransaction.CreateForAddress(
     Deadline.Create(),
     NetworkType.MIJIN_TEST
 );
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
 
 // Signs the transaction
-var signedTransaction = account.Sign(namespaceAddressLinkTransaction);
+var signedTransaction = account.Sign(namespaceAddressLinkTransaction,generationHash);
 
 // Announce the transaction to the network
 await client.TransactionHttp.Announce(signedTransaction);
@@ -219,7 +221,7 @@ var transferTransaction = TransferTransaction.Create(
     client.NetworkHttp.GetNetworkType().Wait());
 
 // Signs the transaction
-signedTransaction = seedAccount.Sign(transferTransaction);
+signedTransaction = seedAccount.Sign(transferTransaction,generationHash);
 
 // Announce the transaction to the network
 await client.TransactionHttp.Announce(signedTransaction);
