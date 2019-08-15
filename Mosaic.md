@@ -78,7 +78,10 @@ var aggregateTransaction = AggregateTransaction.CreateComplete(
     },
     networkType);
 
-var signedTransaction = account.Sign(aggregateTransaction);
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
+
+var signedTransaction = account.Sign(aggregateTransaction,generationHash);
 
 // Announces the transaction to create mosaic
 await client.TransactionHttp.Announce(signedTransaction);
@@ -108,8 +111,10 @@ var mosaicSupplyChangeTransaction = MosaicSupplyChangeTransaction.Create(
     2000000,
     networkType);
 
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
 
-var signedTransaction = account.Sign(aggregateTransaction);
+var signedTransaction = account.Sign(aggregateTransaction,generationHash);
 
 // Announces the transaction to create mosaic
 await client.TransactionHttp.Announce(signedTransaction);
@@ -150,8 +155,11 @@ var mosaicAliasTransaction = AliasTransaction.CreateForMosaic(
     networkType
 );
 
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
+
 // Signs the transaction
-var aliasSignedTransaction = account.Sign(mosaicAliasTransaction);
+var aliasSignedTransaction = account.Sign(mosaicAliasTransaction, generationHash);
 
 // Announces to the network
 await client.TransactionHttp.Announce(aliasSignedTransaction);
@@ -176,9 +184,12 @@ var transferTransaction = TransferTransaction.Create(
     networkType
 );
 
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
+
 // Signs the transaction using the registered account
 // that owned the registered namespace and mosaic
-var signedTransaction = account.Sign(transferTransaction);
+var signedTransaction = account.Sign(transferTransaction,generationHash);
 
 // Announces to the network
 await client.TransactionHttp.Announce(signedTransaction);
