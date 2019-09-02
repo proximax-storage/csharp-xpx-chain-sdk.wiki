@@ -35,8 +35,11 @@ var transferTransaction = TransferTransaction.Create(
     networkType
 );
 
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
+
 // Signs the transaction using the registered account
-var signedTransaction = account.Sign(transferTransaction);
+var signedTransaction = account.Sign(transferTransaction,generationHash);
 
 // Announces to the network
 await client.TransactionHttp.Announce(signedTransaction);
@@ -82,8 +85,11 @@ var transferTransaction = TransferTransaction.Create(
     networkType
 );
 
+// Get the generation hash 
+var generationHash = await siriusClient.BlockHttp.GetGenerationHash();
+
 // Signs the transaction using the registered account
-var signedTransaction = account.Sign(transferTransaction);
+var signedTransaction = account.Sign(transferTransaction,generationHash);
 
 // Creates instance of SiriusWebSocketClient to monitor transactions
 // If you need to enable the secure protocol use
