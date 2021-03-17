@@ -5,7 +5,7 @@ A mosaic could be a token, but it could also be a collection of more specialized
 ## Getting mosaic information
 
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var mosaicHex = "85BBEA6CC462B244";
 
@@ -19,7 +19,7 @@ Console.WriteLine($"Mosaic info {mosaicInfo}");
 ```
 ## Get mosaic names
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var list = new List<string>
 { "0DC67FBE1CAD29E3" };
@@ -37,7 +37,7 @@ foreach(var name in mosaicNames) {
 We are going to create 1.000.000 mosaic units.
 
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var networkType = client.NetworkHttp.GetNetworkType().Wait();
 
@@ -97,7 +97,7 @@ Console.WriteLine($"Mosaic info {mosaicInfo}");
 Let's increase the initial supply of the created mosaic to 2.000.000
 
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var networkType = client.NetworkHttp.GetNetworkType().Wait();
 
@@ -133,7 +133,7 @@ MosaicSupplyType.DECREASE
 An account can link a registered name (namespace or subnamespace) with a mosaic
 
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var networkType = client.NetworkHttp.GetNetworkType().Wait();
 
