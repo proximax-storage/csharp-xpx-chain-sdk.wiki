@@ -3,7 +3,7 @@ Namespaces allow you to create an on-chain unique place for your business and yo
 ## Getting a namespace information
 
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var namespaceName = "proximax";
 
@@ -23,7 +23,7 @@ In order to register a namespace, you must have an account with the network curr
 Create an account and obtain the network currency [here](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
 
 ```C#
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io");
 
 var namespaceName = "proximax";
 
