@@ -40,7 +40,7 @@ Wait for 15 seconds and check your account information
 
 ```C#
 // Creates an instance of SiriusClient
-var client = new SiriusClient("https://bctestnet1.xpxsirius.io");
+var client = new SiriusClient("https://bctestnet1.brimstone.xpxsirius.io/");
 
 // Generates a new account
 var account = Account.GenerateNewAccount(NetworkType.MIJIN_TEST);
