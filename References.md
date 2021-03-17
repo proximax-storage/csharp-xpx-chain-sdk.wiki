@@ -2,10 +2,9 @@
 
 ## Test Network Nodes
 
-- [bctestnet1.xpxsirius.io](https://bctestnet1.xpxsirius.io)
-- [bctestnet2.xpxsirius.io](https://bctestnet2.xpxsirius.io)
-- [bctestnet3.xpxsirius.io](https://bctestnet3.xpxsirius.io)
-- [bctestnet4.xpxsirius.io](https://bctestnet4.xpxsirius.io)
+- [bctestnet1.brimstone.xpxsirius.io](https://bctestnet1.brimstone.xpxsirius.io/)
+- [bctestnet2.brimstone.xpxsirius.io](https://bctestnet2.brimstone.xpxsirius.io/)
+
 
 ## Test Network Tools
 
