@@ -163,21 +163,6 @@ foreach (var asset in accountInfo.Mosaics)
 }
 ```
 
-## Getting the account metadata information
-
-An account can be used to represent the digital identity data. It contains additional metadata information (key-value storage) such as a link to the citizen's identity document record managed by the local government or simply the employee identification number.
-
-ProximaX.Sirius.SDK allows you to [link the metadata information](Transaction-Metadata.md) to your account and retrieve the metadata information back easily.
-
-```C#
-var metadata = await client.MetadataHttp.GetMetadataFromAddress(account.Address);
-
-foreach (var kv in accountMetadata.Fields)
-{
-  Console.WriteLine($"Key: {kv.Key}. Value: {kv.Value}");
-}
-```
-
 ## Getting the account filter information
 
 Your account may configure a set of smart rules to block announcing or receiving transactions given a series of constraints.
