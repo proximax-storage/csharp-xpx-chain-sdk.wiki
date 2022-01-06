@@ -1,4 +1,4 @@
-#Type of request
+# Type of request
 
 ### Get Transactions Info
 
