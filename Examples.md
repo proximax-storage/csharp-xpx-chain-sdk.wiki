@@ -1,3 +1,104 @@
+#Type of request
+
+### Get Transactions Info
+
+`TransactionHttp` allows caller to announce signed transactions to the network via method `announce`. This is how all transactions are submitted.
+
+* Get transaction information by Transaction ID or Hash
+* Get transaction information by Transaction ID or Hash and Group
+* Get transactions information by Group
+* Get transactions information by Transaction IDs or hashes and Groups
+* Get transaction status by Transaction Hash or ID
+* Get transactions statuses by Transactions Hashes or IDs
+* Get count of transactions type
+* Get cosignature transaction by parentHash, signature and signer
+* Search transactions by query params
+
+### Get Accounts Info
+
+`AccountHttp` allows caller to query for
+
+* Get account information for an account
+* Get account information for multiple accounts
+* Get account names for multiple accounts.
+* Get account properties for an account.
+* Get account properties for multiple accounts. 
+* Get confirmed transactions information. 
+* Get incoming transactions information.
+* Get outgoing transactions information. 
+* Get partial transactions information.
+* Get unconfirmed transactions information.
+* Get multisig account information.
+* Get multisig account graph information.
+
+### Get Blockchain Info
+
+`BlockchainHttp` allows caller to query for
+
+* get block information by block height.
+* get block transactions by block height.
+* get block information by block height.
+* get block receipts by block height.
+* get block storage information.
+* get receipt merkle path by block height and receipt hash.
+* get transaction merkle path by block height and transaction hash.
+* get block height with limit by block height and block limit.
+
+### Get Exchange Info
+`ExchangeHttp` allows caller to query for
+* Get account exchanges from address
+* Get exchange offers by offer type and mosaic ID
+* Get exchange offer list
+
+### Get Metadata Info
+
+Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pairs of data. This can be used for purposes like blacklisting. 
+
+`MetadataHttp` allows caller to query for metadata associated with account, mosaic or namespace
+
+* Get metadata information by composite hash
+* Get metadata information by list of composite hash
+* Search metadata information by query params
+
+### Get Mosaics Info
+
+Mosaics represent tokens on the network.
+
+`MosaicHttp` allows caller to query for
+
+* Get mosaic information by mosaic ID
+* Get mosaic information by list of mosaic ID
+* Get mosaic names defined as aliases for the mosaic
+* Get mosaic levy information by mosaic ID
+* Get mosaic rich list by mosaic ID
+
+### Get Namespaces Info
+
+Namespaces are similar to domain names. Root namespace (similar to top-level domain) can be declared with several sub-namespaces.
+
+`NamespaceHttp` allow caller to query for namespace information. Namespaces are used to create aliases to mosaics and accounts.
+
+* Get namespace information by namespace Id
+* Get namespaces an account owns
+* Get readable names for a set of namespaces
+* Get namespace information by list of addresses
+
+### Get Network Info
+
+`NetworkHttp` allow caller to query for
+
+* Get network type info
+
+### Get Lock Info
+
+Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
+
+* Get account lock hash by address or public key 
+* Get account lock secret by address or public Key 
+* Get composite hash by composite hash
+* Get lock hash by hash
+* Get secret hash by hash
+
 # Account
 
 An account is a key pair (private and public key) associated with a mutable state stored on the blockchain
