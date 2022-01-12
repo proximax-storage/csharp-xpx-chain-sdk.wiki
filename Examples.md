@@ -320,6 +320,156 @@ var accountInfo = await client.AccountHttp.GetAccountInfo(account.Address);
 Console.WriteLine($"Check account amount info {accountInfo.Mosaics}");
 
 ```
+# Metadata
+## Modify Metadata
+Metadata is a feature of Sirius Chain, which allows to attach some data in format of maps `map[string]string`. Metadata can be attached to `Address`, `Mosaic`, and `Namespace`.
+### Account Metadata
+```C#
+// Create account with balance
+var account = await Fixture.GenerateAccountWithCurrency(10000);
+var metadatatrx = AccountMetadataTransaction.Create(
+    Deadline.Create(), 
+    Fixture.SeedAccount.PublicAccount, 
+    "metadata_key_name", 
+    //associated key
+    "test",
+    //old associated key, leave empty if it's new initial metadata
+    "", 
+    Fixture.NetworkType);
+
+var aggregateTransaction = AggregateTransaction.CreateBonded(
+    Deadline.Create(),
+    new List<Transaction>
+        {
+            metadatatrx.ToAggregate(Fixture.SeedAccount.PublicAccount),
+        },
+        Fixture.NetworkType);
+
+var aggregateTransactionsigned = Fixture.SeedAccount.Sign(aggregateTransaction, Fixture.GenerationHash);
+
+var hashLockTransaction = HashLockTransaction.Create(
+    Deadline.Create(),
+    NetworkCurrencyMosaic.CreateRelative(10),
+    (ulong)3650,
+    aggregateTransactionsigned,
+    Fixture.NetworkType);
+
+var hashLockTransactionSigned = account.Sign(hashLockTransaction, Fixture.GenerationHash);
+await Fixture.SiriusClient.TransactionHttp.Announce(hashLockTransactionSigned);
+await Fixture.SiriusClient.TransactionHttp.AnnounceAggregateBonded(aggregateTransactionsigned);
+
+```
+### Mosaic Metadata
+
+```C#
+var account = await Fixture.GenerateAccountWithCurrency(10000);
+var nonce = MosaicNonce.CreateRandom();
+var mosaicId = MosaicId.CreateFromNonce(nonce, account.PublicAccount.PublicKey);
+var mosaicDefinitionTransaction = MosaicDefinitionTransaction.Create(
+    nonce,
+    mosaicId,
+    Deadline.Create(),
+    MosaicProperties.Create(
+       supplyMutable: true,
+       transferable: true,
+       divisibility: 6,
+       duration: 0
+    ),
+    Fixture.NetworkType);
+var mosaicSupplyChangeTransaction = MosaicSupplyChangeTransaction.Create(
+    Deadline.Create(),
+    mosaicDefinitionTransaction.MosaicId,
+    MosaicSupplyType.INCREASE,
+    1000,
+    Fixture.NetworkType);
+var aggregateTransactiontx = AggregateTransaction.CreateComplete(
+    Deadline.Create(),
+    new List<Transaction>
+        {
+          mosaicDefinitionTransaction.ToAggregate(account.PublicAccount),
+          mosaicSupplyChangeTransaction.ToAggregate(account.PublicAccount)
+        },
+     Fixture.NetworkType);
+var aggregateTransactionsigned = account.Sign(aggregateTransactiontx, Fixture.GenerationHash);
+var metadatatrx = MosaicMetadataTransaction.Create(
+    Deadline.Create(),
+    account.PublicAccount,
+    mosaicDefinitionTransaction.MosaicId,
+    "test_mosaic",
+    "1",
+    "",
+    Fixture.NetworkType);
+var aggregateTransaction = AggregateTransaction.CreateBonded(
+    Deadline.Create(),
+     new List<Transaction>
+         {
+            metadatatrx.ToAggregate(account.PublicAccount),
+         },
+         Fixture.NetworkType);
+
+var aggregateTrxsigned = account.Sign(aggregateTransaction, Fixture.GenerationHash);
+var hashLockTransaction = HashLockTransaction.Create(
+    Deadline.Create(),
+    NetworkCurrencyMosaic.CreateRelative(10),
+    (ulong)3650,
+    aggregateTrxsigned,
+    Fixture.NetworkType);
+
+var hashLockTransactionSigned = account.Sign(hashLockTransaction, Fixture.GenerationHash);
+await Fixture.SiriusClient.TransactionHttp.Announce(hashLockTransactionSigned);
+await Fixture.SiriusClient.TransactionHttp.AnnounceAggregateBonded(aggregateTransactionsigned);
+
+```
+### Namespace Metadata
+```C#
+var account = await Fixture.GenerateAccountWithCurrency(10000);
+var rootNs = "namespace_metadata_test";
+var rootId = new NamespaceId(rootNs);
+var registerRootTransaction = RegisterNamespaceTransaction.CreateRootNamespace(
+    Deadline.Create(),
+    rootNs,
+    3650,
+    Fixture.NetworkType);
+var aggregateTransactiontx = AggregateTransaction.CreateComplete(
+    Deadline.Create(),
+    new List<Transaction>
+        {
+           registerRootTransaction.ToAggregate(account.PublicAccount),
+        },
+    Fixture.NetworkType);
+var aggregateTransactionsigned = account.Sign(aggregateTransactiontx, Fixture.GenerationHash);
+await Fixture.SiriusClient.TransactionHttp.Announce(aggregateTransactionsigned);
+var metadatatrx = NamespaceMetadataTransaction.Create(
+    Deadline.Create(),
+    account.PublicAccount,
+    rootId,
+    "test_Namespace",
+    "1",
+    "",
+    Fixture.NetworkType);
+var aggregateTransaction = AggregateTransaction.CreateBonded(
+    Deadline.Create(),
+    new List<Transaction>
+        {
+             metadatatrx.ToAggregate(account.PublicAccount),
+        },
+    Fixture.NetworkType);
+
+var aggregateTrxsigned = account.Sign(aggregateTransaction, Fixture.GenerationHash);
+
+var hashLockTransaction = HashLockTransaction.Create(
+    Deadline.Create(),
+    NetworkCurrencyMosaic.CreateRelative(10),
+    (ulong)3650,
+    aggregateTrxsigned,
+    Fixture.NetworkType);
+
+var hashLockTransactionSigned = account.Sign(hashLockTransaction, Fixture.GenerationHash);
+await Fixture.SiriusClient.TransactionHttp.Announce(hashLockTransactionSigned);
+await Fixture.SiriusClient.TransactionHttp.AnnounceAggregateBonded(aggregateTrxsigned);
+
+```
+
 
 # Mosaic
 Mosaics are part of what makes the Smart Asset System unique and flexible. They are fixed assets on the ProximaX Sirius blockchain that can represent a set of multiple identical things that do not change.
