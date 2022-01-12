@@ -9,7 +9,9 @@ The ProximaX.Sirius.Chain.SDK can be used in both .Net Core 2.0 and the legacy .
 - [Account](https://github.com/proximax-storage/csharp-xpx-chain-sdk/wiki/Examples#account)
 - [Mosaic](https://github.com/proximax-storage/csharp-xpx-chain-sdk/wiki/Examples#mosaic)
 - [Namespace](https://github.com/proximax-storage/csharp-xpx-chain-sdk/wiki/Examples#namespace)
+- [Metadata](https://github.com/proximax-storage/csharp-xpx-chain-sdk/wiki/Examples#metadata)
 - [Transaction](https://github.com/proximax-storage/csharp-xpx-chain-sdk/wiki/Examples#transaction)
+
 
 ## Getting Started
 
