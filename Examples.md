@@ -524,6 +524,61 @@ var newAccountInfo = await client.AccountHttp.GetAccountInfo(newAccount.Address)
 Console.WriteLine($"{nameof(newAccountInfo)} : {newAccountInfo}");
 ```
 
+## Modify Mosaic Levy
+```C#
+var account = Fixture.SeedAccount;
+var recipient = Account.GenerateNewAccount(Fixture.NetworkType);
+
+var nonce = MosaicNonce.CreateRandom();
+var mosaicId = MosaicId.CreateFromNonce(nonce, account.PublicAccount.PublicKey);
+var mosaicDefinitionTransaction = MosaicDefinitionTransaction.Create(
+    nonce,
+    mosaicId,
+    Deadline.Create(),
+    MosaicProperties.Create(
+        supplyMutable: true,
+        transferable: true,
+        divisibility: 0,
+        duration: 0),
+    Fixture.NetworkType);
+
+var mosaicSupplyChangeTransaction = MosaicSupplyChangeTransaction.Create(
+    Deadline.Create(),
+    mosaicDefinitionTransaction.MosaicId,
+    MosaicSupplyType.INCREASE,
+    1000000,
+    Fixture.NetworkType);
+
+var aggregateTransaction = AggregateTransaction.CreateComplete(
+    Deadline.Create(),
+    new List<Transaction>
+    {
+        mosaicDefinitionTransaction.ToAggregate(account.PublicAccount),
+        mosaicSupplyChangeTransaction.ToAggregate(account.PublicAccount)
+    },
+    Fixture.NetworkType);
+
+var signedTransaction = account.Sign(aggregateTransaction, Fixture.GenerationHash);
+
+Fixture.WatchForFailure(signedTransaction);
+
+await Fixture.SiriusClient.TransactionHttp.Announce(signedTransaction);
+
+var mosaic_Id = new MosaicId(mosaicId.HexId);
+
+var mosaicLevy = ModifyMosaicLevyTransaction.Create(
+    Deadline.Create(),
+    mosaic_Id,
+    MosaicLevy.CreateWithAbsoluteFee(
+    Recipient.From(recipient.Address),
+    mosaic_Id, 10),
+    Fixture.NetworkType);
+
+var signedTransaction_mosaicLevy = account.Sign(mosaicLevy, Fixture.GenerationHash);
+
+```
+
+
 # Namespace
 
 Namespaces allow you to create an on-chain unique place for your business and your assets on the ProximaX Sirius blockchain.
