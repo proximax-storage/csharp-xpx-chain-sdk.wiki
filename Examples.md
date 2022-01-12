@@ -379,7 +379,6 @@ var mosaicDefinitionTransaction = MosaicDefinitionTransaction.Create(
     MosaicProperties.Create(
         supplyMutable: true,
         transferable: true,
-        levyMutable: false,
         divisibility: 0,
         duration: 1000
     ),
