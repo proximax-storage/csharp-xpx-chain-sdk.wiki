@@ -6,7 +6,7 @@ The ProximaX.Sirius.Chain.SDK can be used in both .Net Core 2.0 and the legacy .
 
 ## Features
 
-- [Account](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Account)
+- [Account](https://github.com/proximax-storage/csharp-xpx-chain-sdk/wiki/Examples#account)
 - [Mosaic](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Mosaic)
 - [Namespace](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Namespace)
 - [Transaction](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/wiki/Transaction)
@@ -27,4 +27,4 @@ We'd love to get more people involved in the project. Please feel free to [raise
 
 Project is licensed under Apache License Version 2.0. See [LICENSE](https://github.com/proximax-storage/csharp-xpx-catapult-sdk/blob/master/LICENSE) file for details.
 
-<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
+<p align="right"><i><sub>Copyright (c) 2022 ProximaX Limited</sub></i></p>
