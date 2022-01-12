@@ -323,10 +323,13 @@ Console.WriteLine($"Check account amount info {accountInfo.Mosaics}");
 # Metadata
 ## Modify Metadata
 Metadata is a feature of Sirius Chain, which allows to attach some data in format of maps `map[string]string`. Metadata can be attached to `Address`, `Mosaic`, and `Namespace`.
+
 ### Account Metadata
 ```C#
 // Create account with balance
 var account = await Fixture.GenerateAccountWithCurrency(10000);
+
+//Create account metadata transaction
 var metadatatrx = AccountMetadataTransaction.Create(
     Deadline.Create(), 
     Fixture.SeedAccount.PublicAccount, 
@@ -345,6 +348,7 @@ var aggregateTransaction = AggregateTransaction.CreateBonded(
         },
         Fixture.NetworkType);
 
+//Sign transaction(metadata)
 var aggregateTransactionsigned = Fixture.SeedAccount.Sign(aggregateTransaction, Fixture.GenerationHash);
 
 var hashLockTransaction = HashLockTransaction.Create(
@@ -355,16 +359,24 @@ var hashLockTransaction = HashLockTransaction.Create(
     Fixture.NetworkType);
 
 var hashLockTransactionSigned = account.Sign(hashLockTransaction, Fixture.GenerationHash);
+//Announce transaction(hash lock transaction)
 await Fixture.SiriusClient.TransactionHttp.Announce(hashLockTransactionSigned);
+//Announce transaction(metadata)
 await Fixture.SiriusClient.TransactionHttp.AnnounceAggregateBonded(aggregateTransactionsigned);
 
 ```
+
 ### Mosaic Metadata
 
 ```C#
+// Create account with balance
 var account = await Fixture.GenerateAccountWithCurrency(10000);
+// Generates random mosaic nonce
 var nonce = MosaicNonce.CreateRandom();
+
 var mosaicId = MosaicId.CreateFromNonce(nonce, account.PublicAccount.PublicKey);
+
+// Defines the mosaic
 var mosaicDefinitionTransaction = MosaicDefinitionTransaction.Create(
     nonce,
     mosaicId,
@@ -376,12 +388,15 @@ var mosaicDefinitionTransaction = MosaicDefinitionTransaction.Create(
        duration: 0
     ),
     Fixture.NetworkType);
+
+// Defines the mosaic supply
 var mosaicSupplyChangeTransaction = MosaicSupplyChangeTransaction.Create(
     Deadline.Create(),
     mosaicDefinitionTransaction.MosaicId,
     MosaicSupplyType.INCREASE,
     1000,
     Fixture.NetworkType);
+
 var aggregateTransactiontx = AggregateTransaction.CreateComplete(
     Deadline.Create(),
     new List<Transaction>
@@ -390,15 +405,23 @@ var aggregateTransactiontx = AggregateTransaction.CreateComplete(
           mosaicSupplyChangeTransaction.ToAggregate(account.PublicAccount)
         },
      Fixture.NetworkType);
+
+//Sign aggregate transaction (mosaic)
 var aggregateTransactionsigned = account.Sign(aggregateTransactiontx, Fixture.GenerationHash);
+
+//Create mosaic metadata transaction
 var metadatatrx = MosaicMetadataTransaction.Create(
     Deadline.Create(),
     account.PublicAccount,
     mosaicDefinitionTransaction.MosaicId,
+    // metadata key
     "test_mosaic",
+    // metadata value
     "1",
     "",
     Fixture.NetworkType);
+
+//Create aggregate bonded transaction
 var aggregateTransaction = AggregateTransaction.CreateBonded(
     Deadline.Create(),
      new List<Transaction>
@@ -407,7 +430,9 @@ var aggregateTransaction = AggregateTransaction.CreateBonded(
          },
          Fixture.NetworkType);
 
+//Sign aggregate transaction (metadata)
 var aggregateTrxsigned = account.Sign(aggregateTransaction, Fixture.GenerationHash);
+//Create hash lock transaction
 var hashLockTransaction = HashLockTransaction.Create(
     Deadline.Create(),
     NetworkCurrencyMosaic.CreateRelative(10),
@@ -416,20 +441,32 @@ var hashLockTransaction = HashLockTransaction.Create(
     Fixture.NetworkType);
 
 var hashLockTransactionSigned = account.Sign(hashLockTransaction, Fixture.GenerationHash);
+
+// Announce transaction
 await Fixture.SiriusClient.TransactionHttp.Announce(hashLockTransactionSigned);
+
+// Announce aggregate transaction
 await Fixture.SiriusClient.TransactionHttp.AnnounceAggregateBonded(aggregateTransactionsigned);
 
 ```
 ### Namespace Metadata
+
 ```C#
+// Create account with balance
 var account = await Fixture.GenerateAccountWithCurrency(10000);
+
 var rootNs = "namespace_metadata_test";
+
+// Creates a new namespace
 var rootId = new NamespaceId(rootNs);
+
+// create a namespace
 var registerRootTransaction = RegisterNamespaceTransaction.CreateRootNamespace(
     Deadline.Create(),
     rootNs,
     3650,
     Fixture.NetworkType);
+
 var aggregateTransactiontx = AggregateTransaction.CreateComplete(
     Deadline.Create(),
     new List<Transaction>
@@ -437,8 +474,12 @@ var aggregateTransactiontx = AggregateTransaction.CreateComplete(
            registerRootTransaction.ToAggregate(account.PublicAccount),
         },
     Fixture.NetworkType);
+
+//Sign aggregate transaction (create namespace)
 var aggregateTransactionsigned = account.Sign(aggregateTransactiontx, Fixture.GenerationHash);
 await Fixture.SiriusClient.TransactionHttp.Announce(aggregateTransactionsigned);
+
+//Create namespace metadata transaction
 var metadatatrx = NamespaceMetadataTransaction.Create(
     Deadline.Create(),
     account.PublicAccount,
@@ -447,6 +488,7 @@ var metadatatrx = NamespaceMetadataTransaction.Create(
     "1",
     "",
     Fixture.NetworkType);
+
 var aggregateTransaction = AggregateTransaction.CreateBonded(
     Deadline.Create(),
     new List<Transaction>
@@ -455,8 +497,10 @@ var aggregateTransaction = AggregateTransaction.CreateBonded(
         },
     Fixture.NetworkType);
 
+//Sign aggreate transaction(metadata)
 var aggregateTrxsigned = account.Sign(aggregateTransaction, Fixture.GenerationHash);
 
+//Initial hash lock transaction
 var hashLockTransaction = HashLockTransaction.Create(
     Deadline.Create(),
     NetworkCurrencyMosaic.CreateRelative(10),
@@ -464,8 +508,13 @@ var hashLockTransaction = HashLockTransaction.Create(
     aggregateTrxsigned,
     Fixture.NetworkType);
 
+//Sign hash lock transaction
 var hashLockTransactionSigned = account.Sign(hashLockTransaction, Fixture.GenerationHash);
+
+//announce hash lock transaction
 await Fixture.SiriusClient.TransactionHttp.Announce(hashLockTransactionSigned);
+
+//announce aggreagte bonded transaction
 await Fixture.SiriusClient.TransactionHttp.AnnounceAggregateBonded(aggregateTrxsigned);
 
 ```
