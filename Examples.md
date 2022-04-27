@@ -923,7 +923,9 @@ var newAccountInfo = await client.AccountHttp.GetAccountInfo(newAccount.Address)
 
 Console.WriteLine($"{nameof(newAccountInfo)} : {newAccountInfo}");
 ```
-### Message Encryption and Decryption 
+### Message Encryption and Decryption and Plain Message
+Receiver private key and sender public key required for the encryption and decryption of the message.
+
 ```C#
 //Plain Message
 var message = PlainMessage.Create("c#__ SDK plain message test");
